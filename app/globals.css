@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), Impact, 'Arial Narrow', sans-serif;
+  --color-ink: #f2f2f2;
+  --color-soft: #8f8f8f;
+  --color-line: #1f1f1f;
+  --color-alt: #0c0c0c;
+  --color-card: #0f0f0f;
+  --color-bg: #050505;
+  --color-on: #0a0a0a;
+}
+
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--color-bg); color: var(--color-ink); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* hidden until GSAP reveals them; shown at once if JS or motion is off */
+.js-motion [data-reveal], .js-motion [data-stagger] > * { visibility: hidden; }
+
+@layer components {
+  .btn { @apply inline-flex min-h-12 cursor-pointer items-center gap-2 rounded-[10px] border border-line bg-card px-[22px] text-base font-semibold text-ink no-underline transition-transform hover:-translate-y-px; }
+  .btn-pri { @apply border-ink bg-ink text-on; }
+  .band { @apply px-[max(5vw,16px)] py-[clamp(64px,9vw,120px)]; }
+  .wrap { @apply mx-auto max-w-[1140px]; }
+  .h2 { @apply text-[clamp(30px,3.6vw,40px)] leading-[1.08] font-bold tracking-tight; }
+  .note { @apply mt-5 text-[13px] text-soft; }
+}
+
+/* silver metallic lettering for the big hero word */
+.silver {
+  background: linear-gradient(180deg, #ffffff 0%, #d9d9d9 30%, #8c8c8c 58%, #e6e6e6 72%, #5a5a5a 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
