@@ -11,19 +11,30 @@ export default function Contact() {
   async function onSubmit(e) {
     e.preventDefault();
     const form = e.currentTarget;
+    const key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY || site.web3formsKey;
+    if (!key) {
+      setState({ sending: false, msg: `The contact form is not set up yet. Please email ${site.email}.` });
+      return;
+    }
     setState({ sending: true, msg: '' });
     try {
-      const res = await fetch('/api/contact', {
+      const data = Object.fromEntries(new FormData(form));
+      const res = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          access_key: key,
+          subject: `New message from ${data.name} via your portfolio`,
+          from_name: 'Portfolio contact form',
+          ...data,
+        }),
       });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Something went wrong.');
+      const json = await res.json();
+      if (!json.success) throw new Error(json.message || 'Something went wrong.');
       form.reset();
       setState({ sending: false, msg: "Thanks! Your message was sent. I'll reply soon." });
     } catch (err) {
-      setState({ sending: false, msg: `${err.message} You can also email ${site.email}.` });
+      setState({ sending: false, msg: `Sorry, that didn't send. Please email ${site.email}.` });
     }
   }
 
@@ -59,8 +70,8 @@ export default function Contact() {
           <label className="grid gap-1.5 text-sm font-medium text-soft">Name<input name="name" required maxLength={100} autoComplete="name" className={field} /></label>
           <label className="grid gap-1.5 text-sm font-medium text-soft">Email<input name="email" type="email" required maxLength={200} autoComplete="email" className={field} /></label>
           <label className="grid gap-1.5 text-sm font-medium text-soft sm:col-span-2">Message<textarea name="message" required maxLength={5000} className={`${field} min-h-36 resize-y`} /></label>
-          {/* honeypot: bots fill this, people never see it */}
-          <input name="website" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
+          {/* spam trap: Web3Forms rejects submissions where this box is ticked */}
+          <input type="checkbox" name="botcheck" tabIndex={-1} autoComplete="off" className="hidden" aria-hidden="true" />
           <div className="sm:col-span-2"><button disabled={state.sending} className="btn btn-pri disabled:opacity-60">{state.sending ? 'Sending...' : 'Send message'}</button></div>
           <p role="status" className="min-h-6 text-[15px] text-soft sm:col-span-2">{state.msg}</p>
         </form>
