@@ -12,6 +12,8 @@ export const site = {
   email: 'bholi2062@gmail.com',
   github: 'https://github.com/Mayurrr1512',
   linkedin: 'https://www.linkedin.com/in/mayur-patel-272036344',
+  // Web3Forms access key (public by design). NEXT_PUBLIC_WEB3FORMS_KEY in Vercel overrides it.
+  web3formsKey: 'b6cde3c3-8eeb-4f83-ad9c-dbf2a204bc35',
   resume: '/resume.pdf', // put resume.pdf in /public
   // Cut-out photo with a transparent background (PNG), placed in /public.
   // Leave empty to show the placeholder figure.
@@ -94,8 +96,8 @@ export const projects = [
     title: 'Personal portfolio',
     status: 'live',
     description:
-      'This site. Built with Next.js, Tailwind CSS and GSAP, with a Node.js API route that saves contact messages to MongoDB.',
-    tags: ['Next.js', 'Tailwind', 'GSAP', 'MongoDB'],
+      'This site. Built with Next.js, React, Tailwind CSS and GSAP, with a contact form that emails me through Web3Forms. Deployed on Vercel.',
+    tags: ['Next.js', 'React', 'Tailwind', 'GSAP', 'Vercel'],
     code: 'https://github.com/Mayurrr1512',
     image: '/projects/portfolio.jpg',
   },
